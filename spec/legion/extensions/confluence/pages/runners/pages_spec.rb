@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'webmock/rspec'
-require_relative '../../../../lib/legion/extensions/confluence/pages/runners/pages'
+require 'legion/extensions/confluence/'
 
 RSpec.describe Legion::Extensions::Confluence::Pages::Runners::Pages do
   let(:settings) do

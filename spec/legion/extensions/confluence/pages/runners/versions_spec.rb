@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'webmock/rspec'
-require_relative '../../../../lib/legion/extensions/confluence/pages/runners/versions'
+require 'legion/extensions/confluence/'
 
 RSpec.describe Legion::Extensions::Confluence::Pages::Runners::Versions do
   let(:settings) { { confluence_base_url: 'https://example.atlassian.net/wiki', confluence_api_token: 'token' } }

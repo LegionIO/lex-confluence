@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require_relative '../../../../lib/legion/extensions/confluence/helpers/client'
+require 'legion/extensions/confluence/helpers/client'
 
 RSpec.describe Legion::Extensions::Confluence::Helpers::Client do
   let(:helpers) { Class.new { extend Legion::Extensions::Confluence::Helpers::Client } }
