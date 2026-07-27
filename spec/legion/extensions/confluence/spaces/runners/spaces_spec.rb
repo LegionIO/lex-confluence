@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'webmock/rspec'
-require 'legion/extensions/confluence/'
+require 'legion/extensions/confluence/spaces/runners/spaces'
 
 RSpec.describe Legion::Extensions::Confluence::Spaces::Runners::Spaces do
   let(:settings) do

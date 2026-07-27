@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'faraday'
+require 'faraday/multipart'
 require 'legion/json'
 require_relative 'helpers/client'
 
@@ -14,12 +15,17 @@ module Legion
 
         def initialize(settings:)
           @settings = settings
-          @base_url = settings[:confluence_base_url] # e.g., "https://your-domain.atlassian.net/wiki"
+          # Ensure base_url ends with a slash to avoid Faraday replacing the path
+          url = settings[:confluence_base_url]
+          @base_url = url.end_with?('/') ? url : "#{url}/"
           @token = settings[:confluence_api_token]
         end
 
         def request(method, path, params: {}, body: {})
-          response = connection.send(method, path) do |req|
+          # Remove leading slash to ensure path is appended to base_url
+          normalized_path = path.delete_prefix('/')
+
+          response = connection.send(method, normalized_path) do |req|
             req.params = params
             req.body = Legion::JSON.dump(body) if body.any?
           end

@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'webmock/rspec'
-require 'legion/extensions/confluence/'
+require 'legion/extensions/confluence/blogposts/runners/blogposts'
 
 RSpec.describe Legion::Extensions::Confluence::Blogposts::Runners::Blogposts do
   let(:settings) { { confluence_base_url: 'https://example.atlassian.net/wiki', confluence_api_token: 'token' } }
@@ -21,7 +21,9 @@ RSpec.describe Legion::Extensions::Confluence::Blogposts::Runners::Blogposts do
 
   describe '#get_blogpost' do
     it 'returns a hash with blogpost content' do
-      stub_request(:get, 'https://example.atlassian.net/wiki/rest/api/v2/blogposts/bp123?body-format=storage')
+      # Use .with(query: ...) for the parameters
+      stub_request(:get, 'https://example.atlassian.net/wiki/rest/api/v2/blogposts/bp123')
+        .with(query: { 'body-format' => 'storage' })
         .to_return(status: 200, body: '{"id": "bp123", "title": "Blog Post 1", "body": {"storage": {"value": "Blog Content"}}}', headers: { 'Content-Type' => 'application/json' })
 
       result = runner.get_blogpost(settings: settings, id: 'bp123')

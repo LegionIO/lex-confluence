@@ -2,7 +2,7 @@
 
 require 'spec_helper'
 require 'webmock/rspec'
-require 'legion/extensions/confluence/'
+require 'legion/extensions/confluence/pages/runners/pages'
 
 RSpec.describe Legion::Extensions::Confluence::Pages::Runners::Pages do
   let(:settings) do
@@ -27,7 +27,9 @@ RSpec.describe Legion::Extensions::Confluence::Pages::Runners::Pages do
 
   describe '#get_page' do
     it 'returns a hash with page content' do
-      stub_request(:get, 'https://example.atlassian.net/wiki/rest/api/v2/pages/page123?body-format=storage')
+      # Use .with(query: ...) for the parameters
+      stub_request(:get, 'https://example.atlassian.net/wiki/rest/api/v2/pages/page123')
+        .with(query: { 'body-format' => 'storage' })
         .to_return(status: 200, body: '{"id": "page123", "title": "Page 1", "body": {"storage": {"value": "Content"}}, "version": {"number": 1}}', headers: { 'Content-Type' => 'application/json' })
 
       result = runner.get_page(settings: settings, page_id: 'page123')

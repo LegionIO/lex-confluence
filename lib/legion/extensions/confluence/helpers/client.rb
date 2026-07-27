@@ -18,7 +18,7 @@ module Legion
           def confluence_sanitize_content(xhtml)
             return '' if xhtml.nil? || xhtml.empty?
 
-            xhtml.gsub(/<[^>]*>/, ' ').gsub(/\s+/, ' ').strip
+            xhtml.gsub(/<[^>]*>/, '').gsub(/\s+/, ' ').strip
           end
         end
       end
